@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_item": {
+      "conditions": {
+        "items": [
+          {
+            "items": "xptome:xp_tome_upgrade"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "xptome:xp_tome_2x_smithing"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_item"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "xptome:xp_tome_2x_smithing",
+      "xptome:xp_tome_4x_smithing",
+      "xptome:xp_tome_6x_smithing",
+      "xptome:xp_tome_8x_smithing",
+      "xptome:xp_tome_10x_smithing"
+    ]
+  }
+}

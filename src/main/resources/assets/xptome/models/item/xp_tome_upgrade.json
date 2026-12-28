@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "xptome:item/xp_tome_upgrade"
+  }
+}

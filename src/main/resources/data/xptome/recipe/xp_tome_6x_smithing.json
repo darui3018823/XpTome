@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "xptome:xp_tome_upgrade",
+  "base": "xptome:xp_tome_4x",
+  "result": {
+    "id": "xptome:xp_tome_6x"
+  }
+}

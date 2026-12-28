@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "com.daruks.xptome.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "CreativeModeTabMixin",
+    "BundleContentsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
