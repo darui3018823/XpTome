@@ -15,6 +15,12 @@
         "adapter": "kotlin",
         "value": "com.daruks.xptome.XpTomeMod"
       }
+    ],
+    "client": [
+      {
+        "adapter": "kotlin",
+        "value": "com.daruks.xptome.client.XpTomeClient"
+      }
     ]
   },
   "mixins": [

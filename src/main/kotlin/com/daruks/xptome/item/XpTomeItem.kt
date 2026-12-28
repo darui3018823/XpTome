@@ -172,14 +172,23 @@ class XpTomeItem(properties: Properties, multiplier: Int = 1) : Item(properties)
         if (!display.shows(ModDataComponents.STORED_XP)) return
 
         val stored = getStoredXp(stack)
+        val storedColor = if (stored > 0) ChatFormatting.GREEN else ChatFormatting.GRAY
+        tooltipAdder.accept(
+            Component.translatable("tooltip.xptome.xp_tome.stored", stored, capacity)
+                .withStyle(storedColor),
+        )
+        if (!showTooltipDetails()) {
+            tooltipAdder.accept(
+                Component.translatable("tooltip.xptome.xp_tome.details_hint")
+                    .withStyle(ChatFormatting.DARK_GRAY),
+            )
+            return
+        }
+
         val equivLevel = formatLevel(XpMath.equivalentLevelFromZero(stored))
         tooltipAdder.accept(
-            Component.translatable(
-                "tooltip.xptome.xp_tome.stored",
-                stored,
-                capacity,
-                equivLevel,
-            ).withStyle(if (stored > 0) ChatFormatting.GREEN else ChatFormatting.GRAY),
+            Component.translatable("tooltip.xptome.xp_tome.equivalent_level", equivLevel)
+                .withStyle(storedColor),
         )
         tooltipAdder.accept(
             Component.translatable("tooltip.xptome.xp_tome.deposit_hint")
@@ -193,6 +202,9 @@ class XpTomeItem(properties: Properties, multiplier: Int = 1) : Item(properties)
 
     companion object {
         private const val BAR_COLOR_RGB: Int = 0x80FF20
+
+        /** Whether tooltips show their full text. Replaced on the client, where key state is available. */
+        var showTooltipDetails: () -> Boolean = { false }
 
         @JvmField
         val BUNDLE_WEIGHT: DataResult<Fraction> = DataResult.success(Fraction.getFraction(1, 64))
