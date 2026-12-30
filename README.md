@@ -36,3 +36,7 @@ $env:JAVA_HOME = $env:JAVA25_HOME
 ## 旧バージョン（AllowMultiMovePackets）からの移行について
 
 旧 `allowmultimovepackets:` ID で作成された経験値の書は `xptome:` へ自動変換されず、ワールド読み込み時に消滅します。移行・切り替え前に必ず経験値を書から取り出しておいてください。
+
+## ライセンス
+
+[BSD 2-Clause](LICENSE)

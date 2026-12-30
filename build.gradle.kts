@@ -72,3 +72,11 @@ kotlin {
         jvmTarget.set(JvmTarget.JVM_25)
     }
 }
+
+tasks.jar {
+    val projectName = project.name
+    inputs.property("projectName", projectName)
+    from("LICENSE") {
+        rename { "${it}_$projectName" }
+    }
+}
